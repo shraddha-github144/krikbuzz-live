@@ -3,17 +3,28 @@ import express from "express";
 import mongoose from "mongoose";
 import { auth } from "./auth.js";
 import { requireAuth, requireAdmin } from "./middleware.js";
+import { Ball, startSimulator } from "./simulator.js";
 
 const app = express();
 app.use(express.json());
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", auth);
+app.get("/api/matches", (req, res) =>
+  res.json({ matches: [{ id: "demo", name: "Lions vs Tigers", status: "live" }] }));
+
+app.get("/api/matches/:id/balls", async (req, res) => {
+  const balls = await Ball.find({ matchId: req.params.id, seq: { $gt: Number(req.query.since) || 0 } })
+    .sort({ seq: 1 }).select("-_id -__v -state -createdAt").lean();
+  res.json({ balls });
+});
+
 app.post("/api/matches/:id/simulate", requireAuth, requireAdmin, (req, res) => {
   res.json({ message: "Simulator coming next" });
 });
 
 await mongoose.connect(process.env.MONGO_URI);
 console.log("MongoDB connected");
+await startSimulator();
 
 app.listen(process.env.PORT || 4000, () => console.log("Server running on port 4000"));
