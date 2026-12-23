@@ -5,12 +5,14 @@ import { auth } from "./auth.js";
 import { requireAuth, requireAdmin } from "./middleware.js";
 import { Ball, startSimulator } from "./simulator.js";
 import { startRealtime } from "./realtime.js";
+import { predictions, scoreOver } from "./predictions.js";
 
 const app = express();
 app.use(express.json());
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", auth);
+app.use("/api/matches", predictions);
 app.get("/api/matches", (req, res) =>
   res.json({ matches: [{ id: "demo", name: "Lions vs Tigers", status: "live" }] }));
 
@@ -29,4 +31,8 @@ console.log("MongoDB connected");
 
 
 const server = app.listen(process.env.PORT || 4000, () => console.log("Server running on port 4000"));
-await startSimulator(startRealtime(server));
+const publish = startRealtime(server);
+await startSimulator((ball) => {
+  publish(ball);
+  scoreOver(ball).catch((e) => console.error("Scoring:", e.message));
+});
