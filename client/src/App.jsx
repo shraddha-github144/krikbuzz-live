@@ -1,10 +1,19 @@
 import { useEffect, useState } from "react";
 import Predict from "./Predict.jsx";
+import Chat from "./Chat.jsx";
 
 const WS_URL = import.meta.env.VITE_WS_URL || "ws://localhost:4000/ws";
+const API = WS_URL.replace(/^ws/, "http").replace(/\/ws$/, "");
+
+// join two message lists without repeats, oldest first
+const merge = (a, b) =>
+  [...new Map([...a, ...b].map((m) => [m.updatedAt + m.name, m])).values()]
+    .sort((x, y) => x.updatedAt.localeCompare(y.updatedAt))
+    .slice(-30);
 
 export default function App() {
   const [balls, setBalls] = useState([]);
+  const [messages, setMessages] = useState([]);
   const [status, setStatus] = useState("Connecting...");
 
   useEffect(() => {
@@ -13,12 +22,19 @@ export default function App() {
     function connect() {
       const since = lastSeq ? `&since=${lastSeq}` : "";
       socket = new WebSocket(`${WS_URL}?matchId=demo${since}`);
-      socket.onopen = () => setStatus("Live");
+      socket.onopen = () => {
+        setStatus("Live");
+        fetch(`${API}/api/matches/demo/chat`)
+          .then((r) => r.json())
+          .then((d) => setMessages((old) => merge(old, d.messages)))
+          .catch(() => {});
+      };
       socket.onmessage = (e) => {
-        const ball = JSON.parse(e.data);
-        if (ball.type !== "ball" || ball.seq <= lastSeq) return;
-        lastSeq = ball.seq;
-        setBalls((old) => [ball, ...old].slice(0, 30));
+        const data = JSON.parse(e.data);
+        if (data.type === "chat") return setMessages((old) => merge(old, [data]));
+        if (data.type !== "ball" || data.seq <= lastSeq) return;
+        lastSeq = data.seq;
+        setBalls((old) => [data, ...old].slice(0, 30));
       };
       socket.onclose = () => {
         if (stopped) return;
@@ -45,7 +61,10 @@ export default function App() {
             <h2>{now.score}/{now.wickets} ({now.overs} overs)</h2>
             <p>Run rate: {now.runRate}{now.target && ` | Target: ${now.target}`}</p>
           </section>
+
           <Predict now={now} />
+          <Chat api={API} messages={messages} />
+
           <ul>
             {balls.map((b) => (
               <li key={b.seq}>
@@ -53,7 +72,6 @@ export default function App() {
                 {b.wicket ? "WICKET" : b.extra ? `${b.extra} +${b.runs}` : `${b.runs} run(s)`}
               </li>
             ))}
-            
           </ul>
         </>
       )}
