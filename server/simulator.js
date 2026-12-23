@@ -47,7 +47,7 @@ function play(s) {
   return { ...ball, state };
 }
 
-export async function startSimulator() {
+export async function startSimulator(onBall) {
   const last = await Ball.findOne({ matchId: "demo" }).sort({ seq: -1 }).lean();
   let seq = last?.seq ?? 0;
   let state = last?.state ?? fresh();
@@ -57,6 +57,7 @@ export async function startSimulator() {
       const ball = await Ball.create({ matchId: "demo", seq: seq + 1, ...play({ ...state }) });
       seq = ball.seq;
       state = ball.state;
+      onBall(ball.toObject());
     } catch (e) {
       console.error("Simulator:", e.message);
     }

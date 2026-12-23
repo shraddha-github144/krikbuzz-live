@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import { auth } from "./auth.js";
 import { requireAuth, requireAdmin } from "./middleware.js";
 import { Ball, startSimulator } from "./simulator.js";
+import { startRealtime } from "./realtime.js";
 
 const app = express();
 app.use(express.json());
@@ -25,6 +26,7 @@ app.post("/api/matches/:id/simulate", requireAuth, requireAdmin, (req, res) => {
 
 await mongoose.connect(process.env.MONGO_URI);
 console.log("MongoDB connected");
-await startSimulator();
 
-app.listen(process.env.PORT || 4000, () => console.log("Server running on port 4000"));
+
+const server = app.listen(process.env.PORT || 4000, () => console.log("Server running on port 4000"));
+await startSimulator(startRealtime(server));
