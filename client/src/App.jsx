@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Predict from "./Predict.jsx";
 
 const WS_URL = import.meta.env.VITE_WS_URL || "ws://localhost:4000/ws";
 
@@ -44,7 +45,7 @@ export default function App() {
             <h2>{now.score}/{now.wickets} ({now.overs} overs)</h2>
             <p>Run rate: {now.runRate}{now.target && ` | Target: ${now.target}`}</p>
           </section>
-
+          <Predict now={now} />
           <ul>
             {balls.map((b) => (
               <li key={b.seq}>
@@ -52,6 +53,7 @@ export default function App() {
                 {b.wicket ? "WICKET" : b.extra ? `${b.extra} +${b.runs}` : `${b.runs} run(s)`}
               </li>
             ))}
+            
           </ul>
         </>
       )}
