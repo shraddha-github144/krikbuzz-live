@@ -48,7 +48,7 @@ export default function App() {
           <ul>
             {balls.map((b) => (
               <li key={b.seq}>
-                {b.over}.{b.ball} {b.bowler} to {b.batter}:{" "}
+                {b.over - 1}.{b.ball} {b.bowler} to {b.batter}:{" "}
                 {b.wicket ? "WICKET" : b.extra ? `${b.extra} +${b.runs}` : `${b.runs} run(s)`}
               </li>
             ))}

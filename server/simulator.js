@@ -60,6 +60,8 @@ export async function startSimulator(onBall) {
       onBall(ball.toObject());
     } catch (e) {
       console.error("Simulator:", e.message);
+      const last = await Ball.findOne({ matchId: "demo" }).sort({ seq: -1 }).lean().catch(() => null);
+      if (last) { seq = last.seq; state = last.state; }
     }
     setTimeout(tick, 2500);
   }
