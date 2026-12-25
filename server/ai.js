@@ -7,7 +7,10 @@ export async function askAI(prompt) {
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
     signal: AbortSignal.timeout(5000),
   });
-  if (!res.ok) throw new Error(`AI request failed: ${res.status}`);
+  if (!res.ok) {
+    const detail = await res.json().catch(() => ({}));
+    throw new Error(`AI request failed: ${res.status} ${detail.error?.message ?? ""}`);
+  }
   const data = await res.json();
   return data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() || "";
 }
