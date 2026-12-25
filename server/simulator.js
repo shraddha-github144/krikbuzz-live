@@ -6,6 +6,9 @@ const schema = new mongoose.Schema({
   batter: String, bowler: String, runs: Number, extra: String, wicket: Boolean,
   score: Number, wickets: Number, overs: String, runRate: Number, target: Number,
   state: Object,
+    commentary: { type: String, default() {
+      return `${this.bowler} to ${this.batter}: ${this.wicket ? "OUT!" : this.extra || this.runs + " run(s)"}`;
+    } },
   createdAt: { type: Date, default: Date.now, expires: 86400 }, // delete after 1 day
 });
 schema.index({ matchId: 1, seq: 1 }, { unique: true });

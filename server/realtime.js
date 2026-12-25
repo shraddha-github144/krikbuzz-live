@@ -4,8 +4,10 @@ import { Ball } from "./simulator.js";
 const send = (socket, { _id, __v, state, createdAt, ...ball }) =>
   socket.send(JSON.stringify(ball));
 
+export let viewers = () => 0;
 export function startRealtime(server) {
   const wss = new WebSocketServer({ server, path: "/ws" });
+  viewers = () => wss.clients.size;
 
   wss.on("connection", async (socket, req) => {
     const params = new URL(req.url, "http://localhost").searchParams;

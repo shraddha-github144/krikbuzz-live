@@ -32,6 +32,8 @@ export default function App() {
       socket.onmessage = (e) => {
         const data = JSON.parse(e.data);
         if (data.type === "chat") return setMessages((old) => merge(old, [data]));
+        if (data.type === "commentary")
+          return setBalls((old) => old.map((b) => (b.seq === data.seq ? { ...b, commentary: data.text } : b)));
         if (data.type !== "ball" || data.seq <= lastSeq) return;
         lastSeq = data.seq;
         setBalls((old) => [data, ...old].slice(0, 30));
@@ -68,8 +70,9 @@ export default function App() {
           <ul>
             {balls.map((b) => (
               <li key={b.seq}>
-                {b.over - 1}.{b.ball} {b.bowler} to {b.batter}:{" "}
-                {b.wicket ? "WICKET" : b.extra ? `${b.extra} +${b.runs}` : `${b.runs} run(s)`}
+                {b.over - 1}.{b.ball} {b.wicket ? "WICKET" : b.extra ? `${b.extra} +${b.runs}` : `${b.runs} run(s)`}
+                <br />
+                {b.commentary}
               </li>
             ))}
           </ul>
