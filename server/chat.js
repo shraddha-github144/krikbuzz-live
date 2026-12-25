@@ -1,6 +1,7 @@
 import { Router } from "express";
 import mongoose from "mongoose";
 import { requireAuth } from "./middleware.js";
+import { isAbusive } from "./ai.js";
 
 const Message = mongoose.model("Message", new mongoose.Schema({
   matchId: String, name: String, text: String,
@@ -25,6 +26,8 @@ export function chat(publish) {
     if (times.length >= 5) return res.status(429).json({ error: "Too many messages, wait a few seconds" });
     recent.set(req.user.id, [...times, Date.now()]);
 
+    if (await isAbusive(text))
+      return res.status(422).json({ error: "Message blocked: please be respectful" });
     const user = await mongoose.model("User").findById(req.user.id);
     if (!user) return res.status(401).json({ error: "Please log in" });
     const saved = await Message.create({ matchId: req.params.id, name: user.name, text: text.trim() });
