@@ -5,7 +5,6 @@ import Chat from "./Chat.jsx";
 const WS_URL = import.meta.env.VITE_WS_URL || "ws://localhost:4000/ws";
 const API = WS_URL.replace(/^ws/, "http").replace(/\/ws$/, "");
 
-// join two message lists without repeats, oldest first
 const merge = (a, b) =>
   [...new Map([...a, ...b].map((m) => [m.updatedAt + m.name, m])).values()]
     .sort((x, y) => x.updatedAt.localeCompare(y.updatedAt))
