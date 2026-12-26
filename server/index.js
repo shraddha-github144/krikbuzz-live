@@ -9,6 +9,7 @@ import { startRealtime, viewers } from "./realtime.js";
 import { startCommentary } from "./commentary.js";
 import { predictions, scoreOver } from "./predictions.js";
 import { chat } from "./chat.js";
+import { ask } from "./ask.js";
 
 
 const app = express();
@@ -18,6 +19,7 @@ app.use(express.json());
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", auth);
 app.use("/api/matches", predictions);
+app.use("/api/matches", ask);
 
 app.get("/api/matches", (req, res) =>
   res.json({ matches: [{ id: "demo", name: "Lions vs Tigers", status: "live" }] }));
