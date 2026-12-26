@@ -63,6 +63,11 @@ export default function Predict({ now }) {
         </button>
       ))}
 
+      {token && (
+        <button onClick={() => { localStorage.removeItem("token"); setToken(null); setMessage("Logged out"); }}>
+          Log out
+        </button>
+      )}
       <p role="status">{message}</p>
       <h3>Leaderboard</h3>
       {leaders.length === 0 ? <p>No predictions yet</p> : (
