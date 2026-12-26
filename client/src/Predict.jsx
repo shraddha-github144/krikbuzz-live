@@ -9,6 +9,10 @@ export default function Predict({ now }) {
   const [message, setMessage] = useState("");
   const [leaders, setLeaders] = useState([]);
 
+  // after the 20th over, predict over 1 of the next innings
+  const over = now.over >= 20 ? 1 : now.over + 1;
+  const innings = now.over >= 20 ? now.innings + 1 : now.innings;
+
   useEffect(() => {
     fetch(`${API}/api/matches/demo/leaderboard`)
       .then((r) => r.json())
@@ -41,14 +45,9 @@ export default function Predict({ now }) {
 
   return (
     <section aria-label="Predictions">
-      <h2>Predict over {now.over + 1}</h2>
+      <h2>{innings > 2 ? "Predictions open again next match" : `Predict over ${over}`}</h2>
 
-      {token ? ["0-5", "6-10", "11+"].map((bucket) => (
-        <button key={bucket} onClick={() => post("/api/matches/demo/predictions",
-          { innings: now.innings, over: now.over + 1, bucket })}>
-          {bucket} runs
-        </button>
-      )) : (
+      {!token ? (
         <form onSubmit={submit}>
           {isNew && <input name="name" aria-label="Name" placeholder="Name" required />}
           <input name="email" type="email" aria-label="Email" placeholder="Email" required />
@@ -58,7 +57,11 @@ export default function Predict({ now }) {
             {isNew ? "I have an account" : "Create account"}
           </button>
         </form>
-      )}
+      ) : innings <= 2 && ["0-5", "6-10", "11+"].map((bucket) => (
+        <button key={bucket} onClick={() => post("/api/matches/demo/predictions", { innings, over, bucket })}>
+          {bucket} runs
+        </button>
+      ))}
 
       <p role="status">{message}</p>
       <h3>Leaderboard</h3>
