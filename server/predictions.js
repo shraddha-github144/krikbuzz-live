@@ -20,8 +20,9 @@ predictions.post("/:id/predictions", requireAuth, async (req, res) => {
     return res.status(400).json({ error: "Invalid prediction" });
   const now = await Ball.findOne({ matchId: req.params.id }).sort({ seq: -1 }).lean();
   if (!now) return res.status(404).json({ error: "Match not found" });
-  if (innings < now.innings || (innings === now.innings && over <= now.over))
-    return res.status(409).json({ error: "That over is locked" });
+  const nextOver = now.state.innings !== now.innings ? 1 : now.over + 1;
+  if (now.state.game !== now.game || innings !== now.state.innings || over !== nextOver)
+    return res.status(409).json({ error: "You can only predict the next over" });
   try {
     await Prediction.create({ userId: req.user.id, matchId: req.params.id, game: now.game, innings, over, bucket });
     res.status(201).json({ message: "Prediction saved" });
