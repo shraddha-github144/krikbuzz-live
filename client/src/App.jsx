@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Predict from "./Predict.jsx";
 import Chat from "./Chat.jsx";
+import Ask from "./Ask.jsx";
 
 const WS_URL = import.meta.env.VITE_WS_URL || "ws://localhost:4000/ws";
 const API = WS_URL.replace(/^ws/, "http").replace(/\/ws$/, "");
@@ -64,6 +65,7 @@ export default function App() {
           </section>
 
           <Predict now={now} />
+          <Ask api={API} />
           <Chat api={API} messages={messages} />
 
           <ul>
