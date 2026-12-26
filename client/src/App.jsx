@@ -12,7 +12,8 @@ const merge = (a, b) =>
     .slice(-30);
 
 export default function App() {
-  const [balls, setBalls] = useState([]);
+  const [balls, setBalls] = useState(() => JSON.parse(localStorage.getItem("balls") || "[]"));
+  useEffect(() => localStorage.setItem("balls", JSON.stringify(balls)), [balls]);
   const [messages, setMessages] = useState([]);
   const [status, setStatus] = useState("Connecting...");
 
@@ -36,7 +37,7 @@ export default function App() {
           return setBalls((old) => old.map((b) => (b.seq === data.seq ? { ...b, commentary: data.text } : b)));
         if (data.type !== "ball" || data.seq <= lastSeq) return;
         lastSeq = data.seq;
-        setBalls((old) => [data, ...old].slice(0, 30));
+        setBalls((old) => (old[0]?.seq === data.seq - 1 ? [data, ...old].slice(0, 30) : [data]));
       };
       socket.onclose = () => {
         if (stopped) return;
