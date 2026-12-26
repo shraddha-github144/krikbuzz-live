@@ -18,7 +18,8 @@ Result on 26 Dec: 50/50 connected, 10/10 balls reached all, 37 ms spread between
 - Limited: simulate endpoint only checks admin access (the simulator runs by itself)
 - Limited: AI commentary can lag up to a minute and falls back to basic lines
 - Bonus: voice "Ask the match" (tap Speak; needs a browser with speech recognition, such as Chrome, and mic permission)
-- Not done:Redis scaling, innings summary, wicket push notifications, offline PWA
+- Bonus: offline PWA scorecard (open the site once online, then it shows the last saved score offline)
+- Not done:Redis scaling, innings summary, wicket push notifications
 
 ## AI usage log
 - Claude: stack advice, debugging
