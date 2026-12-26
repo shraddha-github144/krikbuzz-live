@@ -13,3 +13,6 @@ button:disabled { opacity: 0.6; }
 :focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
 ul { list-style: none; padding: 0; }
 li { padding: 8px 0; border-bottom: 1px solid #334155; }
+section[aria-label="Predictions"] form { flex-direction: column; }
+section[aria-label="Predictions"] form input { flex: none; width: 100%; }
+section[aria-label="Predictions"] form button { margin: 0; width: 100%; }
