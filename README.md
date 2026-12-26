@@ -13,10 +13,6 @@ With the server running: `cd server`, `node --test`
 Load test (50 clients, live link): `node server/loadtest.js` from the main folder
 Result on 26 Dec: 50/50 connected, 10/10 balls reached all, 37 ms spread between clients
 
-## Test logins
-- Fan: fan@demo.com / YOUR_DEMO_PASSWORD
-- Admin: admin@demo.com / YOUR_DEMO_PASSWORD
-
 ## Feature status
 - Done: auth and roles, live feed, replay, predictions, leaderboard, chat with rate limit and moderation, AI commentary, Ask the match
 - Limited: simulate endpoint only checks admin access (the simulator runs by itself)
@@ -30,8 +26,8 @@ Result on 26 Dec: 50/50 connected, 10/10 balls reached all, 37 ms spread between
 - Problems fixed: port already in use, laptop and live data mixing, invalid API key, daily AI quota, moderation code accidentally removed
 
 ## Demo Accounts
-- Fan: fana@demo.com / 123456
-- Admin: fanb@demo.com / 12345678
+- Admin: fana@demo.com / 123456
+- Fan: fanb@demo.com / 12345678
 
 ## Contributors
 Note: Shraddha7171 (laptop, college email) and shraddha-github144 are both my accounts.
