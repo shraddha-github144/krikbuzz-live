@@ -69,8 +69,6 @@ export default function Predict({ now }) {
       {leaders.length === 0 ? <p>No predictions yet</p> : (
         <ol>{leaders.map((l, i) => <li key={i}>{l.name}: {l.points}</li>)}</ol>
       )}
-              <ol>{leaders.map((l, i) => <li key={i}>{l.name}: {l.points}</li>)}</ol>
-      
 
       {token && (
         <button onClick={() => { localStorage.removeItem("token"); setToken(null); setMessage("Logged out"); }}>
