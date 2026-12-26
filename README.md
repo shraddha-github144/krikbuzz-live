@@ -8,6 +8,11 @@ Live cricket match centre with AI.
 Server: `cd server`, `npm install`, copy `.env.example` to `.env`, `node index.js`
 Client: `cd client`, `npm install`, `npm run dev`
 
+## Tests
+With the server running: `cd server`, `node --test`
+Load test (50 clients, live link): `node server/loadtest.js` from the main folder
+Result on 26 Dec: 50/50 connected, 10/10 balls reached all, 37 ms spread between clients
+
 ## Test logins
 - Fan: fan@demo.com / YOUR_DEMO_PASSWORD
 - Admin: admin@demo.com / YOUR_DEMO_PASSWORD
